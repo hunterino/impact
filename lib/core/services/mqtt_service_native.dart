@@ -42,13 +42,16 @@ class MqttService implements IMqttService {
   @override
   Future<void> initialize() async {
     try {
-      // Get stored connection settings
+      // Get stored connection settings.
+      // MQTTS-only: default to TLS on :8883 (mosquitto's native MQTTS
+      // listener). Plain :1883 is internal Docker-network only on prod;
+      // any client defaulting to :1883 fails to connect externally.
       final host = await _secureStorage.read(key: 'mqtt_host') ?? 'dev.2h2.us';
-      final port = int.parse(await _secureStorage.read(key: 'mqtt_port') ?? '1883');
+      final port = int.parse(await _secureStorage.read(key: 'mqtt_port') ?? '8883');
 
       // For native platforms
-      _client = MqttServerClient(host, _clientId);
-      _client!.port = port;
+      _client = MqttServerClient.withPort(host, _clientId, port);
+      _client!.secure = port == 8883 || port == 8843;
 
       // Client configuration
       _client!

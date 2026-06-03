@@ -42,14 +42,15 @@ class MqttService implements IMqttService {
   @override
   Future<void> initialize() async {
     try {
-      // Get stored connection settings
+      // Get stored connection settings.
+      // MQTTS-only: web clients connect via wss://<host>/mqtt/ on :443
+      // (nginx terminates TLS and proxies WS to mosquitto:9001 over the
+      // Docker network). Plain ws:// fallbacks on 8083/9001/8080 are
+      // internal Docker-network only on prod — not reachable from a
+      // browser.
       final host = await _secureStorage.read(key: 'mqtt_host') ?? 'dev.2h2.us';
-
-      // For web, use WebSocket connection
-      final wsPorts = ['8083', '9001', '8080'];
-      final wsPort = await _secureStorage.read(key: 'mqtt_ws_port') ?? wsPorts[0];
-      final wsUrl = 'ws://$host:$wsPort/mqtt';
-      _logger.info('Connecting to WebSocket URL: $wsUrl');
+      final wsUrl = 'wss://$host/mqtt';
+      _logger.info('Connecting to MQTT over WSS: $wsUrl');
       _client = MqttBrowserClient(wsUrl, _clientId);
 
       // Client configuration
