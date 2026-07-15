@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0D9488"/>
+      <stop offset="100%" stop-color="#14B8A6"/>
+    </linearGradient>
+  </defs>
+  <!-- Background -->
+  <rect width="1024" height="1024" rx="200" ry="200" fill="url(#bg)"/>
+  <!-- Left hand -->
+  <path d="M280 620 C280 620 300 520 340 480 C360 460 390 460 400 480 C420 510 410 560 400 590 L380 650 C370 680 350 700 330 710 C300 720 280 700 270 680 Z" fill="white" opacity="0.95"/>
+  <path d="M340 480 C340 480 320 440 330 400 C335 380 350 370 360 380 C375 400 365 440 360 460" fill="white" opacity="0.95"/>
+  <path d="M380 460 C380 460 370 410 385 375 C392 355 408 350 415 365 C425 385 410 430 400 455" fill="white" opacity="0.95"/>
+  <path d="M420 470 C420 470 415 425 430 395 C438 378 452 375 458 390 C466 412 450 450 440 475" fill="white" opacity="0.95"/>
+  <!-- Right hand (mirrored) -->
+  <path d="M744 620 C744 620 724 520 684 480 C664 460 634 460 624 480 C604 510 614 560 624 590 L644 650 C654 680 674 700 694 710 C724 720 744 700 754 680 Z" fill="white" opacity="0.95"/>
+  <path d="M684 480 C684 480 704 440 694 400 C689 380 674 370 664 380 C649 400 659 440 664 460" fill="white" opacity="0.95"/>
+  <path d="M644 460 C644 460 654 410 639 375 C632 355 616 350 609 365 C599 385 614 430 624 455" fill="white" opacity="0.95"/>
+  <path d="M604 470 C604 470 609 425 594 395 C586 378 572 375 566 390 C558 412 574 450 584 475" fill="white" opacity="0.95"/>
+  <!-- Heart -->
+  <path d="M512 520 C512 520 420 440 420 380 C420 340 450 310 490 310 C510 310 512 330 512 330 C512 330 514 310 534 310 C574 310 604 340 604 380 C604 440 512 520 512 520 Z" fill="white"/>
+  <!-- Cupping curve below heart -->
+  <path d="M350 680 Q512 780 674 680" stroke="white" stroke-width="20" fill="none" stroke-linecap="round"/>
+</svg>

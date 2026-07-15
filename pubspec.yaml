@@ -77,9 +77,19 @@ dev_dependencies:
   # Linting
   flutter_lints: ^6.0.0
 
+  # App icon
+  flutter_launcher_icons: ^0.14.3
+
   # Testing
   mocktail: ^1.0.1
   patrol: ^3.3.0
+
+flutter_launcher_icons:
+  android: true
+  ios: true
+  image_path: "assets/icon/app_icon.png"
+  adaptive_icon_background: "#0D9488"
+  adaptive_icon_foreground: "assets/icon/app_icon.png"
 
 flutter:
   uses-material-design: true

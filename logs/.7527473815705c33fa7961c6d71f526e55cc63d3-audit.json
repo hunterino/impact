@@ -14,6 +14,11 @@
             "date": 1763169379292,
             "name": "/usr/local/var/webdav/stbf/serve_to_be_free/main/logs/mcp-puppeteer-2025-11-14.log",
             "hash": "72ba8201a40a62dd78849c70a2d5442dd8b3d81bb7cd4ef86de88de46f6d443c"
+        },
+        {
+            "date": 1763406646014,
+            "name": "/usr/local/var/webdav/stbf/serve_to_be_free/main/logs/mcp-puppeteer-2025-11-17.log",
+            "hash": "8cd58986b884ad0c5f30134f18bd06c467ca68947219a62890cff143a6376f47"
         }
     ],
     "hashType": "sha256"

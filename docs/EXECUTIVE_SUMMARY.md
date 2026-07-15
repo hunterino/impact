@@ -1,117 +1,39 @@
-## **Overview of the Serve To Be Free Flutter App**
+# Executive Summary: Serve To Be Free (Flutter Mobile App)
 
-Based on my exploration, here's a comprehensive overview of the Flutter mobile application:
+## Overview
+Serve To Be Free is a multi-platform Flutter application for volunteer service and rewards management. It differentiates itself through a hybrid backend architecture that combines Supabase for persistent storage, MQTT for real-time messaging, and an offline-first data layer that queues operations when connectivity is lost.
 
-### **Project Status & Architecture**
+## Technology Stack
+- Flutter (Dart SDK >=3.0.0 <4.0.0)
+- Provider (state management)
+- Supabase Flutter (primary backend)
+- MQTT Client (real-time messaging via 5x platform broker)
+- Hive Flutter (local NoSQL storage / offline queue)
+- GoRouter (navigation)
+- json_serializable + Freezed (code generation)
+- reactive_forms (form handling)
 
-The **Serve To Be Free** Flutter app is a volunteer service management platform built on the **5x platform architecture**. It's designed to connect volunteers with service opportunities, track contributions, and manage a rewards/points system.
+## Status
+Development -- v2.0.0, active feature development with hybrid backend integration.
 
-### **Key Technologies**
+## Key Features
+- Hybrid backend with automatic failover (Supabase + MQTT + offline queue)
+- Volunteer service opportunity discovery and registration
+- Team and commitment management with service history tracking
+- Points-based rewards marketplace
+- Community features and social feed
+- Offline-capable with sync-on-reconnect
+- Platform-specific MQTT implementations (native vs. web)
 
-*   **Flutter SDK**: ^3.7.2
-*   **State Management**: Provider pattern with ChangeNotifier
-*   **Backend Communication**: MQTT protocol (no REST APIs)
-*   **Local Storage**: Hive for NoSQL database, flutter\_secure\_storage for credentials
-*   **Serialization**: json\_serializable with code generation
+## Architecture
+Feature-based organization with a HybridDataService that coordinates between Supabase (persistence), MQTT (real-time), and an offline service (local queue). Provider pattern injects singleton services at the app root. Code generation via build_runner produces serialization and immutable model classes.
 
-### **Core Architecture Components**
+## Target Users
+Volunteers on mobile devices (iOS, Android, macOS, web) who need reliable access to service opportunities and rewards tracking, including in low-connectivity environments.
 
-**MQTT Service Layer** (**lib/core/services/mqtt\_service.dart**)
-
-*   Foundation for all backend communication
-*   Connects to broker at **dev.2h2.us:1883**
-*   Implements request-response pattern with timeouts
-*   Auto-reconnection and keep-alive functionality
-*   Credentials stored securely
-
-**Feature-Based Organization** The app is organized into distinct features:
-
-*   **auth**: Authentication with login, registration, password reset
-*   **home**: Main dashboard with bottom navigation (5 tabs)
-*   **profile**: User profile management
-*   **service\_opportunities**: Project browsing and registration
-*   **volunteer\_management**: Teams, commitments, service tracking, hour logging
-*   **rewards**: Points system, ServDr currency conversion, marketplace
-
-**Navigation Pattern**
-
-*   Shell-based navigation with BottomNavigationBar
-*   5 main tabs: Dashboard, Projects, Community, Rewards, Profile
-*   Currently only Profile screen is fully implemented
-*   Other tabs show placeholder text
-
-### **Current Implementation Status**
-
-✅ **Implemented:**
-
-*   Basic app structure and navigation shell
-*   MQTT service foundation with connection management
-*   Provider-based state management setup
-*   User authentication flow (partially - hardcoded mock data)
-*   Model classes with JSON serialization
-*   Dark theme (5x platform requirement)
-*   Profile screen basic UI
-
-⚠️ **Issues Identified:**
-
-**Authentication is Mocked** (**lib/core/services/auth\_service.dart:61-89**)
-
-*   Login returns hardcoded user data instead of actual MQTT authentication
-*   No real backend validation happening
-
-**Placeholder Screens**
-
-*   Dashboard, Projects, Community, and Rewards tabs only show placeholder text
-*   No actual functionality implemented for these core features
-
-**Missing Provider Classes**
-
-*   **AuthProvider** and **UserProvider** are referenced but not properly defined
-*   They seem to be inline classes in the service files
-
-**No Real MQTT Integration**
-
-*   MQTT service is set up but not actively used for authentication
-*   Request-response code is commented out
-
-**Assets Directory Present But Unused**
-
-*   Assets folder exists but not configured in pubspec.yaml
-
-### **Data Models Implemented**
-
-All models use **@JsonSerializable** for automatic serialization:
-
-*   UserModel, SkillModel (auth)
-*   ProjectModel, ProjectSlotModel (service opportunities)
-*   TeamModel, TeamMemberModel, CommitmentModel, ServiceRecordModel (volunteer management)
-*   WalletModel, RewardModel, PointsTransactionModel, ServDrTransactionModel, RedemptionModel (rewards)
-
-### **Next Steps Recommended**
-
-**Fix Authentication Flow**
-
-*   Implement real MQTT authentication
-*   Properly define AuthProvider and UserProvider classes
-*   Connect login to actual backend
-
-**Implement Core Features**
-
-*   Build out Dashboard screen with real data
-*   Implement Projects listing and detail screens
-*   Create Community features
-*   Build Rewards marketplace
-
-**Complete MQTT Integration**
-
-*   Wire up all services to use MQTT topics
-*   Implement data synchronization
-*   Add error handling and retry logic
-
-**Testing & Quality**
-
-*   Add unit tests for services
-*   Widget tests for screens
-*   Integration tests for MQTT communication
-
-The app has a solid foundation with good architectural patterns, but needs significant work to become functional. The MQTT-based communication is unique and aligns with the 5x platform architecture, but requires proper implementation to work with the backend services.
+## Dependencies & Infrastructure
+- Supabase (PostgreSQL, Auth, real-time subscriptions, Edge Functions, Storage)
+- MQTT broker (5x platform, with platform-specific client implementations)
+- Hive (local persistence for offline queue)
+- flutter_secure_storage (credential management)
+- connectivity_plus (network status monitoring)

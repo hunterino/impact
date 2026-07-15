@@ -1,0 +1,24 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(dart run build_runner:*)",
+      "Bash(flutter analyze:*)",
+      "Bash(flutter build:*)",
+      "mcp__dart__list_devices",
+      "mcp__dart__launch_app",
+      "Bash(flutter run:*)",
+      "Bash(nc:*)",
+      "mcp__dart__get_app_logs",
+      "Bash(pkill:*)",
+      "Bash(tee:*)",
+      "Bash(supabase db reset:*)",
+      "Bash(psql:*)",
+      "Bash(curl:*)",
+      "Bash(chmod:*)",
+      "Bash(/tmp/test_login.sh)",
+      "Bash(flutter clean:*)"
+    ],
+    "deny": [],
+    "ask": []
+  }
+}
