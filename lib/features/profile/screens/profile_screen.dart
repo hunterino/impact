@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 import 'package:provider/provider.dart';
 import 'package:serve_to_be_free/core/providers/user_provider.dart';
 import 'package:serve_to_be_free/core/theme/app_theme.dart';

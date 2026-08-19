@@ -1,5 +1,5 @@
 
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 class MyRewardsScreen extends StatelessWidget {
   const MyRewardsScreen({super.key});
