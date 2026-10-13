@@ -35,7 +35,6 @@ connections:
 environments:
   local:
     mode: native
-    config_url: "https://dev.2h2.us:8443?mqtt_host=localhost&mqtt_port=1883&rp_id=dev.2h2.us&env=local"
     targets:
       web_wasm: flutter_run_chrome
       android_apk: adb_install
@@ -43,7 +42,6 @@ environments:
       macos: local_launch
   dev:
     mode: host_artifact
-    config_url: "https://dev.2h2.us:8443?mqtt_host=dev.2h2.us&mqtt_port=9001&rp_id=dev.2h2.us&env=dev"
     targets:
       web_wasm: nginx_static
       android_apk: adb_install
