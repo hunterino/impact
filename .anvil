@@ -4,6 +4,10 @@ node:
   category: customer_app
   description: Volunteer management with GPS tracking and real-time messaging
 
+static_app:
+  name: serve
+  path: /serve/
+
 build:
   platforms:
     web_wasm:
