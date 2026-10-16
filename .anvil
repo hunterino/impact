@@ -1,32 +1,13 @@
 node:
   name: serve_to_be_free
-  type: flutter_app
-  category: customer_app
+  type: flutter
   description: Volunteer management with GPS tracking and real-time messaging
 
 static_app:
   name: serve
-  path: /serve/
 
 build:
-  platforms:
-    web_wasm:
-      builder: flutter_web
-      params:
-        wasm: true
-        no_tree_shake_icons: true
-        base_href: "/serve/"
-      artifact: "build/web/"
-      host_path: "/serve/"
-    android_apk:
-      artifact: "build/app/outputs/flutter-apk/app-release.apk"
-    ios_ipa:
-      artifact: "build/ios/ipa/serve_to_be_free.ipa"
-    macos:
-      artifact: "build/macos/Build/Products/Release/serve_to_be_free.app"
-
-version:
-  source: git_tag
+  platforms: [android_apk, ios_ipa]
 
 connections:
   - target: mod_java
@@ -35,17 +16,3 @@ connections:
     type: mqtt
   - target: nginx
     type: gateway
-
-environments:
-  local:
-    mode: native
-    targets:
-      web_wasm: flutter_run_chrome
-      android_apk: adb_install
-      ios_ipa: device_install
-      macos: local_launch
-  dev:
-    mode: host_artifact
-    targets:
-      web_wasm: nginx_static
-      android_apk: adb_install
