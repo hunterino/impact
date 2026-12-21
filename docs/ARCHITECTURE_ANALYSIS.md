@@ -96,8 +96,8 @@ The MQTT Service is the backbone of ALL backend communication - no REST APIs are
 #### Connection Configuration
 - **Default Host:** `dev.2h2.us:1883`
 - **Credentials:** Stored in `flutter_secure_storage`
-  - `mqtt_username` (default: `datastore`)
-  - `mqtt_password` (default: `***REMOVED***`)
+  - `mqtt_username` (no default: must be configured; without it the app does not connect)
+  - `mqtt_password` (no default: must be configured; without it the app does not connect)
   - `mqtt_host` (configurable)
   - `mqtt_port` (default: 1883)
 

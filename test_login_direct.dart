@@ -15,7 +15,7 @@ void main() async {
     // Sign in with email and password
     final response = await supabase.auth.signInWithPassword(
       email: 'ds@coyoteforge.com',
-      password: '***REMOVED***',
+      password: 'local-dev-only',
     );
 
     if (response.user != null) {

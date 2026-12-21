@@ -80,8 +80,20 @@ class MqttService implements IMqttService {
   // Connect to MQTT broker
   Future<bool> _connect() async {
     try {
-      final username = await _secureStorage.read(key: 'mqtt_username') ?? 'datastore';
-      final password = await _secureStorage.read(key: 'mqtt_password') ?? '***REMOVED***';
+      final username = await _secureStorage.read(key: 'mqtt_username');
+      final password = await _secureStorage.read(key: 'mqtt_password');
+      // There is no built-in broker account. Without configured
+      // credentials the app does not connect at all.
+      if (username == null ||
+          username.isEmpty ||
+          password == null ||
+          password.isEmpty) {
+        _logger.warning('MQTT credentials are not configured '
+            '(mqtt_username, mqtt_password): continuing without real-time '
+            'features');
+        _isConnected = false;
+        return false;
+      }
 
       final connMessage = MqttConnectMessage()
         ..withClientIdentifier(_clientId)
@@ -92,10 +104,7 @@ class MqttService implements IMqttService {
         ..startClean();
 
       _client?.connectionMessage = connMessage;
-
-      if (username.isNotEmpty && password.isNotEmpty) {
-        _client?.connectionMessage?.authenticateAs(username, password);
-      }
+      _client?.connectionMessage?.authenticateAs(username, password);
 
       await _client?.connect();
       return _isConnected;
@@ -123,8 +132,9 @@ class MqttService implements IMqttService {
     }
 
     try {
-      await _client?.connect();
-      return _isConnected;
+      // Through _connect, so a reconnect checks the credentials too and
+      // never attempts a connection without them.
+      return await _connect();
     } catch (e) {
       _logger.severe('Reconnection failed: $e');
       return false;
